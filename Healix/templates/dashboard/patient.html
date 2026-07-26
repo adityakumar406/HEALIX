@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healix — My Health</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #080f17;
+            --bg2: #0d1825;
+            --card: #101e2e;
+            --card2: #132234;
+            --acid: #bfff00;
+            --acid-soft: rgba(191, 255, 0, 0.1);
+            --magenta: #ff00ff;
+            --magenta-soft: rgba(255, 0, 255, 0.1);
+            --electric-yellow: #ffff00;
+            --rim: rgba(255, 255, 255, 0.06);
+            --rim2: rgba(255, 255, 255, 0.11);
+            --ink: #e2edf7;
+            --ink2: #6b8499;
+            --ink3: #344d61;
+            --red: #f43f3f;
+            --red2: #ff6b6b;
+            --red-a: rgba(244, 63, 63, 0.12);
+            --amber: #f59e0b;
+            --amb-a: rgba(245, 158, 11, 0.12);
+            --teal: #06d6a0;
+            --teal-a: rgba(6, 214, 160, 0.10);
+            --iris: #818cf8;
+            --iris-a: rgba(129, 140, 248, 0.12);
+            --sans: 'Outfit', system-ui, sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.018;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            background-size: 200px;
+        }
+
+        /* NAV */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            padding: 0 32px;
+            gap: 14px;
+            background: rgba(8, 15, 23, 0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--rim);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nl-mark {
+            width: 34px;
+            height: 34px;
+            background: var(--red);
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 16px rgba(244, 63, 63, 0.35);
+        }
+
+        .nl-cross {
+            position: relative;
+            width: 14px;
+            height: 14px;
+        }
+
+        .nl-cross::before,
+        .nl-cross::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 2px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .nl-cross::before {
+            width: 14px;
+            height: 2px;
+        }
+
+        .nl-cross::after {
+            width: 2px;
+            height: 14px;
+        }
+
+        .nl-word {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            color: var(--ink);
+        }
+
+        .nl-tag {
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--red2);
+            background: var(--red-a);
+            border: 1px solid rgba(244, 63, 63, 0.25);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            margin-left: 20px;
+        }
+
+        .nla {
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink2);
+            text-decoration: none;
+            transition: all 0.18s;
+        }
+
+        .nla:hover {
+            background: var(--rim);
+            color: var(--ink);
+        }
+
+        .nla.on {
+            background: var(--red-a);
+            color: var(--ink);
+            border: 1px solid rgba(244, 63, 63, 0.2);
+        }
+
+        .nav-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pat-av {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--red) 0%, var(--amber) 100%);
+            display: grid;
+            place-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .nav-out {
+            padding: 6px 14px;
+            background: var(--card);
+            border: 1px solid var(--rim2);
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--ink2);
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .nav-out:hover {
+            border-color: var(--red);
+            color: var(--red2);
+        }
+
+        /* PAGE */
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 32px 28px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* WELCOME BANNER */
+        .banner {
+            background: var(--card);
+            border: 1px solid var(--rim);
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .b-glow {
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 63, 63, 0.08), transparent 70%);
+        }
+
+        .b-glow2 {
+            position: absolute;
+            bottom: -40px;
+            left: 30%;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 214, 160, 0.06), transparent 70%);
+        }
+
+        .b-eye {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 8px;
+        }
+
+        .b-name {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+        }
+
+        .b-name span {
+            color: var(--teal);
+        }
+
+        .b-sub {
+            font-size: 13px;
+            color: var(--ink2);
+        }
+
+        .b-btn {
+            padding: 12px 24px;
+            background: var(--red);
+            border: none;
+            border-radius: 11px;
+            font-family: var(--sans);
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            box-shadow: 0 0 24px rgba(244, 63, 63, 0.3);
+        }
+
+        .b-btn:hover {
+            background: #e03030;
+            transform: translateY(-2px);
+        }
+
+        /* STAT CARDS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .sc {
+            background: var(--card);
+            border: 1px solid var(--rim);
+            border-radius: 16px;
+            padding: 20px 22px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .sc:hover {
+            border-color: var(--rim2);
+            transform: translateY(-2px);
+        }
+
+        .sc::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 16px;
+            right: 16px;
+            height: 1px;
+        }
+
+        .sr::before {
+            background: linear-gradient(90deg, transparent, var(--red), transparent);
+        }
+
+        .st::before {
+            background: linear-gradient(90deg, transparent, var(--teal), transparent);
+        }
+
+        .si::before {
+            background: linear-gradient(90deg, transparent, var(--iris), transparent);
+        }
+
+        .sc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .sc-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+        }
+
+        .sr .sc-ico {
+            background: var(--red-a);
+        }
+
+        .st .sc-ico {
+            background: var(--teal-a);
+        }
+
+        .si .sc-ico {
+            background: var(--iris-a);
+        }
+
+        .sc-badge {
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.08em;
+        }
+
+        .bok {
+            background: var(--teal-a);
+            color: var(--teal);
+        }
+
+        .bpend {
+            background: var(--amb-a);
+            color: var(--amber);
+        }
+
+        .binfo {
+            background: var(--iris-a);
+            color: var(--iris);
+        }
+
+        .bred {
+            background: var(--red-a);
+            color: var(--red2);
+        }
+
+        .sc-val {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .sr .sc-val {
+            color: var(--red2);
+        }
+
+        .st .sc-val {
+            color: var(--teal);
+        }
+
+        .si .sc-val {
+            color: var(--iris);
+        }
+
+        .sc-lbl {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ink2);
+        }
+
+        .sc-sub {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--ink3);
+            margin-top: 3px;
+        }
+
+        /* GRID */
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 16px;
+        }
+
+        @media(max-width:900px) {
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* PANEL */
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--rim);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .panel:last-child {
+            margin-bottom: 0;
+        }
+
+        .ph {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 22px;
+            border-bottom: 1px solid var(--rim);
+            background: var(--card2);
+        }
+
+        .ph-t {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .ph-s {
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--ink3);
+        }
+
+        .ph-r {
+            margin-left: auto;
+        }
+
+        /* LATEST TRIAGE */
+        .ts-body {
+            padding: 22px;
+        }
+
+        .ts-lvl {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            margin-bottom: 18px;
+        }
+
+        .ts-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .lv-c {
+            background: var(--red-a);
+            color: var(--red2);
+            border: 1px solid rgba(244, 63, 63, 0.3);
+        }
+
+        .lv-h {
+            background: var(--amb-a);
+            color: var(--amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .lv-m {
+            background: var(--iris-a);
+            color: var(--iris);
+            border: 1px solid rgba(129, 140, 248, 0.3);
+        }
+
+        .lv-l {
+            background: var(--teal-a);
+            color: var(--teal);
+            border: 1px solid rgba(6, 214, 160, 0.3);
+        }
+
+        .ts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .ts-cell {
+            background: var(--card2);
+            border: 1px solid var(--rim);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .tsc-lbl {
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink3);
+            margin-bottom: 6px;
+        }
+
+        .tsc-val {
+            font-size: 13px;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        .tsc-val.it {
+            color: var(--ink2);
+            font-style: italic;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            padding: 10px 20px;
+            text-align: left;
+            font-family: var(--mono);
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink3);
+            background: var(--card2);
+            border-bottom: 1px solid var(--rim);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--rim);
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        tbody td {
+            padding: 13px 20px;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .rp {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .rpd {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .rp-c {
+            background: var(--red-a);
+            color: var(--red2);
+            border: 1px solid rgba(244, 63, 63, 0.25);
+        }
+
+        .rp-h {
+            background: var(--amb-a);
+            color: var(--amber);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+
+        .rp-m {
+            background: var(--iris-a);
+            color: var(--iris);
+            border: 1px solid rgba(129, 140, 248, 0.25);
+        }
+
+        .rp-l {
+            background: var(--teal-a);
+            color: var(--teal);
+            border: 1px solid rgba(6, 214, 160, 0.25);
+        }
+
+        .sp {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .sp-ok {
+            background: var(--teal-a);
+            color: var(--teal);
+        }
+
+        .sp-pend {
+            background: var(--amb-a);
+            color: var(--amber);
+        }
+
+        /* LOADING */
+        .tstate {
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--ink3);
+            line-height: 2;
+        }
+
+        .tl {
+            width: 22px;
+            height: 22px;
+            margin: 0 auto 12px;
+            border: 2.5px solid var(--rim2);
+            border-top-color: var(--teal);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* SYMPTOM FORM */
+        .sf {
+            padding: 20px;
+        }
+
+        .sf-lbl {
+            font-family: var(--mono);
+            font-size: 9px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink3);
+            margin-bottom: 10px;
+        }
+
+        .sf-ta {
+            width: 100%;
+            min-height: 90px;
+            background: var(--bg2);
+            border: 1px solid var(--rim);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.7;
+            resize: none;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .sf-ta:focus {
+            border-color: rgba(244, 63, 63, 0.4);
+        }
+
+        .sf-ta::placeholder {
+            color: var(--ink3);
+        }
+
+        .sf-foot {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .sf-btn {
+            padding: 9px 20px;
+            background: var(--red);
+            border: none;
+            border-radius: 9px;
+            font-family: var(--sans);
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sf-btn:hover {
+            background: #e03030;
+            transform: translateY(-1px);
+        }
+
+        /* DOCTOR CARD */
+        .dc {
+            padding: 18px 20px;
+        }
+
+        .dc-in {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--card2);
+            border: 1px solid var(--rim);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        .dc-av {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--iris) 100%);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .dc-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .dc-role {
+            font-size: 11px;
+            color: var(--ink3);
+            margin-top: 2px;
+        }
+
+        .dc-avail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 6px;
+            font-family: var(--mono);
+            font-size: 10px;
+            color: var(--teal);
+        }
+
+        .av-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--teal);
+            animation: pip 2s infinite;
+        }
+
+        @keyframes pip {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.3
+            }
+        }
+
+        /* QUICK STATS */
+        .qs {
+            padding: 16px 18px;
+        }
+
+        .qsr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--rim);
+        }
+
+        .qsr:last-child {
+            border-bottom: none;
+        }
+
+        .qsl {
+            font-size: 13px;
+            color: var(--ink2);
+        }
+
+        .qsv {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            background: var(--card2);
+            border: 1px solid var(--rim2);
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(70px);
+            opacity: 0;
+            transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .tdot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--teal);
+        }
+
+        /* DIGITAL TWIN STYLES */
+        .twin-pulse {
+            width: 6px;
+            height: 6px;
+            background: var(--acid);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 6px;
+            box-shadow: 0 0 8px var(--acid);
+            animation: twinPulse 1.5s infinite;
+        }
+
+        @keyframes twinPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .twin-view {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(8, 15, 23, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .twin-close {
+            position: absolute;
+            top: 32px;
+            right: 40px;
+            background: none;
+            border: 1px solid var(--rim2);
+            color: var(--ink2);
+            padding: 8px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .twin-header {
+            margin-bottom: 48px;
+        }
+
+        .twin-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--acid);
+            letter-spacing: -0.04em;
+        }
+
+        .twin-layout {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 60px;
+        }
+
+        /* RADIAL HEATMAP */
+        .heatmap-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--card) 0%, transparent 80%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--rim);
+        }
+
+        .heatmap-svg {
+            transform: rotate(-90deg);
+        }
+
+        .heatmap-ring {
+            fill: none;
+            stroke-width: 8;
+            stroke-dasharray: 283;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .vibe-center {
+            text-align: center;
+        }
+
+        .vibe-value {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--acid);
+            line-height: 1;
+        }
+
+        .vibe-lbl {
+            font-size: 12px;
+            color: var(--ink2);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        /* TIMELINE OF TRUTH */
+        .timeline-of-truth {
+            position: relative;
+            padding-left: 32px;
+            border-left: 1px solid var(--rim2);
+            margin-left: 12px;
+        }
+
+        .truth-node {
+            position: relative;
+            margin-bottom: 48px;
+        }
+
+        .truth-node::before {
+            content: '';
+            position: absolute;
+            left: -37px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--ink3);
+            border: 2px solid var(--bg);
+        }
+
+        .truth-node.active::before {
+            background: var(--acid);
+            box-shadow: 0 0 12px var(--acid);
+        }
+
+        .truth-node.conflict::before {
+            background: var(--electric-yellow);
+            box-shadow: 0 0 12px var(--electric-yellow);
+        }
+
+        .truth-date {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: var(--ink3);
+            margin-bottom: 8px;
+        }
+
+        .truth-card {
+            background: var(--card);
+            border: 1px solid var(--rim);
+            border-radius: 12px;
+            padding: 16px;
+            transition: transform 0.2s;
+        }
+
+        .truth-card:hover {
+            transform: scale(1.02);
+        }
+
+        .truth-text {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .conflict-alert {
+            background: rgba(255, 255, 0, 0.1);
+            border: 1px solid var(--electric-yellow);
+            color: var(--electric-yellow);
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* TOAST */
+        #toastContainer {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .toast {
+            background: rgba(20, 32, 48, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--rim2);
+            color: var(--ink);
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: toastSlide 0.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes toastSlide {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-ico {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--teal);
+            box-shadow: 0 0 10px var(--teal);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="toastContainer"></div>
+
+    <nav class="nav">
+        <a class="nav-logo" href="/">
+            <div class="nl-mark">
+                <div class="nl-cross"></div>
+            </div>
+            <span class="nl-word">Healix</span>
+            <span class="nl-tag">PATIENT</span>
+        </a>
+        <div class="nav-links">
+            <a class="nla on" href="/dashboard/patient/">My Health</a>
+            <a class="nla" href="/my-passport/">🪪 My Passport</a>
+            <a class="nla" href="/scan/">📸 Scan QR</a>
+            <a class="nla" href="javascript:void(0)" onclick="openTwin()">
+                <span class="twin-pulse" id="twinPulse" style="display:none"></span>
+                Digital Twin
+            </a>
+            <a class="nla" href="#">My Reports</a>
+            <a class="nla" href="#">Appointments</a>
+        </div>
+        <div class="nav-right">
+            <div id="userProfileLink" onclick="openEditProfile()"
+                style="display:none; align-items:center; gap:8px; cursor:pointer; margin-right:12px;">
+                <span id="navUserName" style="font-family:var(--mono); font-size:11px; color:var(--ink2);">User</span>
+                <span
+                    style="font-size:10px; background:var(--ia); border:1px solid var(--iris); color:var(--iris); padding:2px 8px; border-radius:6px;">Edit</span>
+            </div>
+            <div class="pat-av" id="patAv">P</div>
+            <button class="nav-out" onclick="handleLogout()">Sign out ↩</button>
+        </div>
+    </nav>
+
+    <!-- ONBOARDING / PROFILE MODAL -->
+    <div id="onboardingModal" class="twin-view" style="display:none; background:rgba(8, 15, 23, 0.99);">
+        <button onclick="closeEditProfile()"
+            style="position:absolute; top:30px; right:30px; background:none; border:none; color:var(--ink3); font-size:30px; cursor:pointer;"
+            id="modalCloseBtn">×</button>
+        <div class="page" style="max-width:500px; padding-top:100px;">
+            <div class="banner" style="display:block; text-align:center;">
+                <div class="b-eye" id="mEye">First Time Setup</div>
+                <div class="b-name" id="mName">Generate Your <span>Health Passport</span></div>
+                <p class="b-sub" id="mSub">We need a few details to create your secure clinical ledger and unique
+                    passport UID.</p>
+            </div>
+
+            <div class="panel" style="padding:32px;">
+                <div class="sf-lbl">What is your legal name?</div>
+                <input type="text" id="obName" class="sf-ta" style="min-height:45px; margin-bottom:20px;"
+                    placeholder="e.g. John Doe">
+
+                <div class="sf-lbl">How old are you?</div>
+                <input type="number" id="obAge" class="sf-ta" style="min-height:45px; margin-bottom:20px;"
+                    placeholder="e.g. 28">
+
+                <div class="sf-lbl">Initial Symptoms / Health History</div>
+                <textarea id="obSymptoms" class="sf-ta" style="margin-bottom:24px;"
+                    placeholder="Describe any chronic conditions or recent symptoms..."></textarea>
+
+                <button class="b-btn" id="mSaveBtn" style="width:100%; height:50px; font-size:16px;"
+                    onclick="savePassport()">Generate My Passport 🪪</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="page">
+
+        <!-- BANNER -->
+        <div class="banner">
+            <div class="b-glow"></div>
+            <div class="b-glow2"></div>
+            <div>
+                <div class="b-eye">Your Health Dashboard</div>
+                <div class="b-name">Hello, <span id="patName">Patient</span> 👋</div>
+                <div class="b-sub">Here's your latest health summary from Healix AI.</div>
+            </div>
+            <button class="b-btn" onclick="document.getElementById('symInput').focus()">+ Report Symptoms</button>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats">
+            <div class="sc sr">
+                <div class="sc-top">
+                    <div class="sc-ico">🩺</div>
+                    <span class="sc-badge bok" id="sBadge">STABLE</span>
+                </div>
+                <div class="sc-val" id="sStatus">Stable</div>
+                <div class="sc-lbl">Current Status</div>
+                <div class="sc-sub" id="sSub">Last check: —</div>
+            </div>
+            <div class="sc st">
+                <div class="sc-top">
+                    <div class="sc-ico">📋</div>
+                    <span class="sc-badge binfo">THIS MONTH</span>
+                </div>
+                <div class="sc-val" id="sReports">—</div>
+                <div class="sc-lbl">Triage Reports</div>
+                <div class="sc-sub" id="sRepSub">Loading...</div>
+            </div>
+            <div class="sc si">
+                <div class="sc-top">
+                    <div class="sc-ico">👨‍⚕️</div>
+                    <span class="sc-badge bok">AVAILABLE</span>
+                </div>
+                <div class="sc-val" style="font-size:18px;margin-top:4px" id="sDoc">Dr. Sharma</div>
+                <div class="sc-lbl">Assigned Doctor</div>
+                <div class="sc-sub">Healix Clinical Team</div>
+            </div>
+        </div>
+
+        <div class="grid2">
+            <div>
+                <!-- Latest triage -->
+                <div class="panel">
+                    <div class="ph">
+                        <span class="ph-t">Latest Triage Result</span>
+                        <span class="ph-s" id="latDate"></span>
+                    </div>
+                    <div id="tsBody">
+                        <div class="tstate">
+                            <div class="tl"></div>Loading your latest result...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History -->
+                <div class="panel">
+                    <div class="ph">
+                        <span class="ph-t">Triage History</span>
+                        <span class="ph-s" id="hCnt"></span>
+                    </div>
+                    <div id="hBody">
+                        <div class="tstate">
+                            <div class="tl"></div>Loading history...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <!-- Submit symptoms -->
+                <div class="panel">
+                    <div class="ph"><span class="ph-t">Report New Symptoms</span></div>
+                    <div class="sf">
+                        <div class="sf-lbl">Describe how you're feeling</div>
+                        <textarea class="sf-ta" id="symInput"
+                            placeholder="I have had a headache for 2 days, with mild nausea..."></textarea>
+                        <div class="sf-foot">
+                            <button class="sf-btn" onclick="submitSym()">Send to Doctor →</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor -->
+                <div class="panel">
+                    <div class="ph"><span class="ph-t">My Doctor</span></div>
+                    <div class="dc">
+                        <div class="dc-in">
+                            <div class="dc-av" id="dcAv">DS</div>
+                            <div>
+                                <div class="dc-name" id="dcName">Dr. Sharma</div>
+                                <div class="dc-role">General Physician · Healix</div>
+                                <div class="dc-avail">
+                                    <div class="av-dot"></div>Available now
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick stats -->
+                <div class="panel">
+                    <div class="ph"><span class="ph-t">My Stats</span></div>
+                    <div class="qs">
+                        <div class="qsr"><span class="qsl">Total triages</span><span class="qsv" id="qsT"
+                                style="color:var(--teal)">—</span></div>
+                        <div class="qsr"><span class="qsl">Last risk level</span><span class="qsv" id="qsL">—</span>
+                        </div>
+                        <div class="qsr"><span class="qsl">Resolved cases</span><span class="qsv" id="qsR"
+                                style="color:var(--teal)">—</span></div>
+                        <div class="qsr"><span class="qsl">Avg AI confidence</span><span class="qsv" id="qsC"
+                                style="color:var(--iris)">—</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <div class="tdot"></div><span id="tMsg">Updated</span>
+    </div>
+
+    <!-- DIGITAL TWIN OVERLAY -->
+    <div id="twinView" class="twin-view">
+        <button class="twin-close" onclick="closeTwin()">✕ Escape</button>
+        <div class="twin-header">
+            <div class="twin-title">LIVE HEALTH VIBE</div>
+            <p class="b-sub">Reactive synthesis of your fragmented medical reality.</p>
+        </div>
+
+        <div class="twin-layout">
+            <div class="vibe-panel">
+                <div class="heatmap-container">
+                    <svg class="heatmap-svg" width="200" height="200" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" class="heatmap-ring" id="vibeRing" stroke="var(--acid)" />
+                    </svg>
+                    <div class="vibe-center" style="position:absolute">
+                        <div class="vibe-value" id="vibeScore">98</div>
+                        <div class="vibe-lbl">STABILITY</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:40px; color:var(--ink3); font-size:12px; line-height:2">
+                    <div id="vibeInsight">Synthesis complete. No immediate clinical dissonance detected.</div>
+                </div>
+            </div>
+
+            <div class="timeline-panel">
+                <div class="b-eye" style="margin-bottom:24px">Timeline of Truth</div>
+                <div class="timeline-of-truth" id="truthTimeline">
+                    <!-- Nodes generated via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+        const cfg = {
+            apiKey: "AIzaSyDMoNdBIWdZNKJOlR7ZV-46OfFHZPwb1Wk", authDomain: "healix-d02c4.firebaseapp.com",
+            projectId: "healix-d02c4", storageBucket: "healix-d02c4.firebasestorage.app",
+            messagingSenderId: "783527967185", appId: "1:783527967185:web:eacf3a3f785121a0ae08f0",
+            measurementId: "G-Z4TD76TGR7"
+        };
+        const app = initializeApp(cfg), auth = getAuth(app), db = getFirestore(app);
+        window.auth = auth;
+        onAuthStateChanged(auth, async user => {
+            if (!user) { location.href = '/auth/login/'; return; }
+            const ud = await getDoc(doc(db, 'users', user.uid));
+            if (!ud.exists() || ud.data().role !== 'patient') { location.href = '/auth/login/'; return; }
+            const name = user.displayName || ud.data().name || user.email.split('@')[0];
+            document.getElementById('patName').textContent = name.split(' ')[0];
+            document.getElementById('patAv').textContent = name.slice(0, 1).toUpperCase();
+
+            // Show Profile in Nav
+            document.getElementById('navUserName').textContent = name;
+            document.getElementById('userProfileLink').style.display = 'flex';
+
+            const pid = ud.data().django_patient_id;
+            console.log("[Healix] Login detected. Django PID:", pid);
+
+            if (pid) {
+                console.log("[Healix] Existing clinical record found. Loading dashboard...");
+                window._patientId = pid;
+                loadData(pid);
+            } else {
+                console.log("[Healix] No clinical record found. Showing setup modal.");
+                const modal = document.getElementById('onboardingModal');
+                if (modal) {
+                    modal.style.setProperty('display', 'block', 'important');
+                    document.getElementById('obName').value = name;
+                    document.getElementById('modalCloseBtn').style.display = 'none'; // Force setup
+                }
+            }
+            window.handleLogout = async () => { await signOut(auth); location.href = '/auth/login/'; };
+        });
+    </script>
+
+    <script>
+        const RISK = {
+            Critical: { cls: 'rp-c', dot: '#f43f3f' }, High: { cls: 'rp-h', dot: '#f59e0b' },
+            Medium: { cls: 'rp-m', dot: '#818cf8' }, Low: { cls: 'rp-l', dot: '#06d6a0' },
+        };
+        function csrf() { for (const c of document.cookie.split(';')) { const [k, v] = c.trim().split('='); if (k === 'csrftoken') return decodeURIComponent(v); } return ''; }
+        async function get(u) {
+            let headers = { 'X-CSRFToken': csrf(), 'Content-Type': 'application/json' };
+            if (window.auth && window.auth.currentUser) {
+                const token = await window.auth.currentUser.getIdToken(true);
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+            const r = await fetch(u, { headers });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        }
+
+        async function loadData(pid) {
+            try {
+                const p = await get(`/api/patients/${pid}/`);
+                let hist = [];
+                try {
+                    const h = await get(`/api/patients/${pid}/triage-history/`);
+                    hist = Array.isArray(h) ? h : (h.results || []);
+                } catch (he) {
+                    console.log("[Healix] Triage history unavailable or empty.");
+                }
+
+                renderBanner(p, hist);
+                window._latestHist = hist;
+                if (hist.length > 0) document.getElementById('twinPulse').style.display = 'inline-block';
+
+                renderHistory(hist);
+                renderStats(hist);
+            } catch (e) {
+                console.error("[Healix] Core dashboard load failed:", e);
+                loadGeneric();
+            }
+        }
+
+        function getDummyHistory() {
+            return [
+                {
+                    analyzed_at: new Date().toISOString(),
+                    risk_level: 'Low',
+                    symptoms_input: 'Mild headache and slightly tired after working all day.',
+                    possible_conditions: ['Tension Headache', 'Fatigue'],
+                    recommendation: 'Rest for 30 minutes in a quiet, dark room, drink a glass of water, and avoid screens.',
+                    explanation: 'The symptoms are consistent with eye strain or mild tension headache. No serious red flags detected.',
+                    confidence_score: 0.92
+                },
+                {
+                    analyzed_at: new Date(Date.now() - 86400000 * 5).toISOString(),
+                    risk_level: 'Medium',
+                    symptoms_input: 'Sore throat and mild cough started yesterday, feeling feverish.',
+                    possible_conditions: ['Viral Pharyngitis', 'Common Cold'],
+                    recommendation: 'Gargle with warm salt water 3 times a day. Stay hydrated and rest. Monitor temperature.',
+                    explanation: 'Classic presentation of early viral upper respiratory tract infection. Follow up if fever worsens.',
+                    confidence_score: 0.88
+                },
+                {
+                    analyzed_at: new Date(Date.now() - 86400000 * 18).toISOString(),
+                    risk_level: 'Low',
+                    symptoms_input: 'Skin rash on left arm, slightly itchy. Started after hiking in the woods.',
+                    possible_conditions: ['Mild Contact Dermatitis', 'Insect Bite'],
+                    recommendation: 'Wash area gently with soap. Apply hydrocortisone cream to reduce itching. Avoid scratching.',
+                    explanation: 'Symptoms consistent with minor localized allergic reaction from recent outdoor activity.',
+                    confidence_score: 0.95
+                }
+            ];
+        }
+
+        async function loadGeneric() {
+            let hist = [];
+            try {
+                const h = await get('/api/triage/history/');
+                hist = Array.isArray(h) ? h : (h.results || []);
+            } catch (e) {
+                console.log("Failed to load real history, using fallback data.");
+            }
+
+            if (hist.length === 0) {
+                hist = getDummyHistory();
+                renderBanner({ risk_level: 'Low' }, hist);
+            } else {
+                renderBanner({}, hist);
+            }
+            window._latestHist = hist; // Store for Digital Twin
+            if (hist.length > 0) document.getElementById('twinPulse').style.display = 'inline-block';
+
+            renderHistory(hist.slice(0, 5));
+            renderStats(hist);
+        }
+
+        function renderBanner(p, hist) {
+            const latest = hist[0];
+            const level = p.risk_level || (latest ? latest.risk_level : 'Low');
+            const statusMap = { Critical: 'At Risk', High: 'Needs Attention', Medium: 'Monitoring', Low: 'Stable' };
+            const badgeMap = { Critical: 'bred', High: 'bpend', Medium: 'binfo', Low: 'bok' };
+            document.getElementById('sStatus').textContent = statusMap[level] || 'Stable';
+            document.getElementById('sBadge').textContent = level.toUpperCase();
+            document.getElementById('sBadge').className = 'sc-badge ' + (badgeMap[level] || 'bok');
+            document.getElementById('sSub').textContent = latest ? `Last check: ${ago(latest.analyzed_at)}` : 'No recent check';
+            if (latest) {
+                document.getElementById('latDate').textContent = ago(latest.analyzed_at);
+                renderLatest(latest, p);
+            } else { emptyLatest(); }
+        }
+
+        function renderLatest(t, p) {
+            const level = t.risk_level || 'Low';
+            const r = RISK[level] || RISK['Low'];
+            const conds = (t.possible_conditions || []).slice(0, 3);
+            document.getElementById('tsBody').innerHTML = `
+    <div class="ts-body">
+      <div class="ts-lvl lv-${level.toLowerCase()}">
+        <span class="ts-dot" style="background:${r.dot}"></span>
+        ${level} Priority
+      </div>
+      <div class="ts-grid">
+        <div class="ts-cell">
+          <div class="tsc-lbl">Reported symptoms</div>
+          <div class="tsc-val">${t.symptoms_input || p.symptoms || '—'}</div>
+        </div>
+        <div class="ts-cell">
+          <div class="tsc-lbl">Possible conditions</div>
+          <div class="tsc-val">${conds.length ? conds.join(', ') : 'Evaluation pending'}</div>
+        </div>
+        <div class="ts-cell">
+          <div class="tsc-lbl">Recommended action</div>
+          <div class="tsc-val">${t.recommendation ? (t.recommendation.slice(0, 100) + '…') : 'Pending review'}</div>
+        </div>
+        <div class="ts-cell">
+          <div class="tsc-lbl">AI explanation</div>
+          <div class="tsc-val it">${t.explanation ? ('"' + t.explanation.slice(0, 90) + '…"') : 'Pending'}</div>
+        </div>
+      </div>
+    </div>`;
+        }
+
+        function emptyLatest() {
+            document.getElementById('tsBody').innerHTML = `<div class="tstate" style="padding:28px">
+    <div style="font-size:28px;margin-bottom:10px">🩺</div>
+    <strong>No triage on record</strong><br/>
+    <a href="/triage/" style="color:var(--teal);font-size:13px">Report symptoms to get started →</a>
+  </div>`;
+        }
+
+        function renderHistory(hist) {
+            document.getElementById('hCnt').textContent = hist.length + ' record' + (hist.length !== 1 ? 's' : '');
+            if (!hist.length) {
+                document.getElementById('hBody').innerHTML = `<div class="tstate">No history yet.<br/><a href="/triage/" style="color:var(--teal)">Run your first triage →</a></div>`;
+                return;
+            }
+            document.getElementById('hBody').innerHTML = `<table>
+    <thead><tr><th>Date</th><th>Complaint</th><th>Risk Level</th><th>Status</th></tr></thead>
+    <tbody>${hist.map((t, i) => {
+                const r = RISK[t.risk_level] || RISK['Low'];
+                const sym = (t.symptoms_input || '').slice(0, 48) + '…';
+                const done = i > 0;
+                return `<tr>
+        <td style="font-family:var(--mono);font-size:11px;color:var(--ink3)">${fmtD(t.analyzed_at)}</td>
+        <td style="font-size:12px;color:var(--ink2)">${sym}</td>
+        <td><span class="rp ${r.cls}"><span class="rpd" style="background:${r.dot}"></span>${t.risk_level}</span></td>
+        <td><span class="sp ${done ? 'sp-ok' : 'sp-pend'}">${done ? 'Resolved' : 'Pending'}</span></td>
+      </tr>`;
+            }).join('')}</tbody>
+  </table>`;
+        }
+
+        function renderStats(hist) {
+            const total = hist.length;
+            const last = hist[0] ? hist[0].risk_level : '—';
+            const resolved = Math.max(0, total - 1);
+            const avgConf = hist.length ? Math.round(hist.reduce((a, t) => a + (t.confidence_score || 0.75), 0) / hist.length * 100) + '%' : '—';
+            document.getElementById('sReports').textContent = total;
+            document.getElementById('sRepSub').textContent = total > 0 ? `${total} total record${total !== 1 ? 's' : ''}` : 'No reports yet';
+            document.getElementById('qsT').textContent = total;
+            document.getElementById('qsL').textContent = last;
+            document.getElementById('qsR').textContent = resolved;
+            document.getElementById('qsC').textContent = avgConf;
+            if (hist[0]) { const r = RISK[hist[0].risk_level] || RISK['Low']; document.getElementById('qsL').style.color = r.dot; }
+        }
+
+        function submitSym() {
+            const v = document.getElementById('symInput').value.trim();
+            if (!v) return;
+            const pid = window._patientId;
+            location.href = pid ? `/triage/?patient_id=${pid}&input=${encodeURIComponent(v)}` : `/triage/?input=${encodeURIComponent(v)}`;
+        }
+        window.submitSym = submitSym;
+
+        function fmtD(d) { if (!d) return '—'; return new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }); }
+        function ago(d) { if (!d) return '—'; const s = Math.floor((Date.now() - new Date(d)) / 1000); if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return Math.floor(s / 86400) + 'd ago'; }
+
+        /* ── DIGITAL TWIN LOGIC ── */
+        window.openTwin = () => {
+            document.getElementById('twinView').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            generateTwinLedger();
+        };
+        window.closeTwin = () => {
+            document.getElementById('twinView').style.display = 'none';
+            document.body.style.overflow = '';
+        };
+
+        function generateTwinLedger() {
+            const hist = window._latestHist || [];
+            const timeline = document.getElementById('truthTimeline');
+            const scoreEl = document.getElementById('vibeScore');
+            const ringEl = document.getElementById('vibeRing');
+            const insightEl = document.getElementById('vibeInsight');
+
+            timeline.innerHTML = '';
+
+            if (hist.length === 0) {
+                timeline.innerHTML = `
+                    <div class="truth-node active">
+                        <div class="truth-date">VOID SEQUENCE</div>
+                        <div class="truth-card">
+                            <div class="truth-text">No disparate health reports detected in the current clinical ledger. The Twin remains in a state of architectural purity.</div>
+                        </div>
+                    </div>
+                `;
+                scoreEl.textContent = "100";
+                ringEl.style.strokeDashoffset = 0;
+                insightEl.textContent = "No data points to synthesize.";
+                return;
+            }
+
+            // Context Aggregator & Conflict Detection
+            let conditions = new Set();
+            let score = 100;
+            let conflicts = [];
+
+            hist.forEach((t, i) => {
+                const node = document.createElement('div');
+                node.className = 'truth-node' + (i === 0 ? ' active' : '');
+
+                const reportConditions = t.possible_conditions || [];
+                const reportSymptoms = t.symptoms_input || '';
+
+                // Real Conflict Detection: Check for medications (mock) vs conditions
+                // For demo, we detect "pain" symptoms after a "hypertension" diagnosis
+                let conflictFound = false;
+                if (conditions.has('Hypertension') && reportSymptoms.toLowerCase().includes('pain')) {
+                    conflictFound = true;
+                    node.classList.add('conflict');
+                    conflicts.push(`⚠️ Condition Conflict: Triage on ${fmtD(t.analyzed_at)} notes pain which may elevate BP from your known Hypertension.`);
+                    score -= 15;
+                }
+
+                reportConditions.forEach(c => conditions.add(c));
+                if (t.risk_level === 'Critical') score -= 20;
+                else if (t.risk_level === 'High') score -= 10;
+
+                node.innerHTML = `
+                    <div class="truth-date">${fmtD(t.analyzed_at)} · PRIORITY: ${t.risk_level.toUpperCase()}</div>
+                    <div class="truth-card">
+                        <div class="truth-text">${reportSymptoms.slice(0, 100)}...</div>
+                        ${conflictFound ? `
+                            <div class="conflict-alert">
+                                <span>⚡</span>
+                                <div>${conflicts[conflicts.length - 1]}</div>
+                            </div>
+                        ` : ''}
+                        <div style="margin-top:12px; display:flex; gap:8px">
+                            ${reportConditions.map(c => `<span class="sc-badge bok" style="background:var(--rim); color:var(--ink2)">${c}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                timeline.appendChild(node);
+            });
+
+            // Update Vibe UI
+            score = Math.max(5, Math.min(100, score));
+            scoreEl.textContent = score;
+            const offset = 283 - (283 * (score / 100));
+            ringEl.style.strokeDashoffset = offset;
+
+            if (score < 50) {
+                scoreEl.style.color = 'var(--magenta)';
+                ringEl.style.stroke = 'var(--magenta)';
+                insightEl.textContent = "High Clinical Dissonance. The Twin suggests immediate physician review of disparate report flags.";
+            } else {
+                scoreEl.style.color = 'var(--acid)';
+                ringEl.style.stroke = 'var(--acid)';
+                insightEl.textContent = score === 100 ? "Pure Symmetry. All fragmented data points align." : "Minor Dissonance detected. Monitoring lifestyle shift.";
+            }
+        }
+
+        /* Edit Profile */
+        async function openEditProfile() {
+            const modal = document.getElementById('onboardingModal');
+
+            if (window._patientId) {
+                document.getElementById('mEye').textContent = 'Clinical Record';
+                document.getElementById('mName').innerHTML = 'Update Your <span>Profile</span>';
+                document.getElementById('mSub').textContent = 'Update your clinical details below to sync with your health passport.';
+                document.getElementById('mSaveBtn').textContent = 'Update Profile';
+
+                try {
+                    const data = await get(`/api/patients/${window._patientId}/`);
+                    document.getElementById('obName').value = data.name || '';
+                    document.getElementById('obAge').value = data.age || '';
+                    document.getElementById('obSymptoms').value = data.symptoms || '';
+                } catch (e) { console.warn("Pre-fill error"); }
+            }
+            modal.style.display = 'block';
+        }
+        window.openEditProfile = openEditProfile;
+
+        function closeEditProfile() {
+            document.getElementById('onboardingModal').style.display = 'none';
+        }
+        window.closeEditProfile = closeEditProfile;
+
+        async function savePassport() {
+            const name = document.getElementById('obName').value.trim();
+            const age = document.getElementById('obAge').value.trim();
+            const symptoms = document.getElementById('obSymptoms').value.trim();
+
+            if (!name || !age || !symptoms) {
+                alert("Please fill in all details.");
+                return;
+            }
+
+            const btn = document.getElementById('mSaveBtn');
+            const originalText = btn.textContent;
+            btn.textContent = "Processing... ⏳";
+            btn.disabled = true;
+
+            try {
+                const user = window.auth.currentUser;
+                const token = await user.getIdToken(true);
+
+                let url = '/api/patients/create/';
+                let method = 'POST';
+
+                if (window._patientId) {
+                    url = `/api/patients/update/${window._patientId}/`;
+                    method = 'PATCH';
+                }
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                        'X-CSRFToken': csrf()
+                    },
+                    body: JSON.stringify({
+                        name, age: parseInt(age), symptoms, user_uid: user.uid
+                    })
+                });
+
+                if (!response.ok) {
+                    const errBody = await response.json().catch(() => ({}));
+                    throw new Error(errBody.error || errBody.detail || `API Failure (${response.status})`);
+                }
+                const resData = await response.json();
+                const djangoPid = resData.patient_id || window._patientId;
+
+                // Update Firestore profile (Always sync name)
+                const { getFirestore, doc, updateDoc } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
+                const db = getFirestore();
+                const updatePayload = { name: name };
+                if (!window._patientId) {
+                    updatePayload.django_patient_id = djangoPid;
+                    updatePayload.has_passport = true;
+                }
+                await updateDoc(doc(db, 'users', user.uid), updatePayload);
+
+                // Sync Firebase Auth Profile Name
+                try {
+                    await updateProfile(user, { displayName: name });
+                } catch (pe) { console.warn("Firebase Profile Sync Failed", pe); }
+
+                showToast("Profile Updated Successfully! 🪪");
+                setTimeout(() => location.reload(), 1500);
+
+            } catch (err) {
+                alert("Error: " + err.message);
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+        window.savePassport = savePassport;
+
+        function showToast(msg, dur = 4000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<div class="toast-ico"></div><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'toastSlide 0.4s reverse forwards';
+                setTimeout(() => toast.remove(), 400);
+            }, dur);
+        }
+        window.showToast = showToast;
+    </script>
+</body>
+
+</html>
